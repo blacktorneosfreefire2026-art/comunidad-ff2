@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunidad Free Fire</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#5f00b3,#0a0016);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* FONDO */
+.background{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+.background span{
+  position:absolute;
+  bottom:-120px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation: float 20s linear infinite;
+}
+.background span:nth-child(odd){
+  background:rgba(180,0,255,0.6);
+  box-shadow:0 0 12px rgba(180,0,255,.8);
+}
+.background span:nth-child(even){
+  background:rgba(0,176,255,0.6);
+  box-shadow:0 0 12px rgba(0,176,255,.8);
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+.background span:nth-child(1){left:5%}
+.background span:nth-child(2){left:15%}
+.background span:nth-child(3){left:25%}
+.background span:nth-child(4){left:35%}
+.background span:nth-child(5){left:45%}
+.background span:nth-child(6){left:55%}
+.background span:nth-child(7){left:65%}
+.background span:nth-child(8){left:75%}
+.background span:nth-child(9){left:85%}
+.background span:nth-child(10){left:95%}
+
+/* CARD */
+.card{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:390px;
+  padding:32px 26px;
+  border-radius:26px;
+  background:rgba(15,15,20,0.85);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 0 90px rgba(180,0,255,.55);
+  text-align:center;
+  animation:intro .9s ease forwards;
+}
+@keyframes intro{
+  from{opacity:0;transform:translateY(40px) scale(.95);}
+  to{opacity:1;transform:none;}
+}
+
+/* TEXTO PEQUEÑO */
+.mini{
+  font-size:10px;
+  letter-spacing:1.4px;
+  color:#ffd700;
+  margin-bottom:14px;
+}
+
+/* TITULO */
+h1{
+  font-size:26px;
+  color:#e1b8ff;
+  text-shadow:0 0 18px rgba(180,0,255,.7);
+  margin-bottom:8px;
+}
+
+/* SUB */
+.sub{
+  font-size:13px;
+  color:#ccc;
+  margin-bottom:16px;
+}
+
+/* CONTADOR */
+.counter{
+  font-size:12px;
+  color:#7efcff;
+  margin-bottom:22px;
+}
+.counter span{
+  font-weight:800;
+  color:#00e5ff;
+}
+
+/* BOTONES */
+.btn{
+  display:block;
+  padding:16px;
+  margin-bottom:15px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:700;
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+.btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.6),transparent);
+  transition:.6s;
+}
+.btn:hover::before{left:100%}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+
+.btn-green{
+  background:linear-gradient(135deg,#00e676,#1de9b6);
+  color:#000;
+  box-shadow:0 0 25px rgba(0,230,118,.7);
+}
+.btn-blue{
+  background:linear-gradient(135deg,#00b0ff,#40c4ff);
+  color:#000;
+  box-shadow:0 0 25px rgba(0,176,255,.7);
+}
+
+/* FOOTER */
+.footer{
+  margin-top:16px;
+  font-size:11px;
+  color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="card">
+
+  <div class="mini">
+    TE PAGAMOS 5 SOLES X KILL · ENTRA AL GRUPO Y VE LA PAGINA EN TIEMPO REAL · PERSONAS INSCRIBIENDOSE
+  </div>
+
+  <h1>COMUNIDAD FREE FIRE</h1>
+
+  <div class="sub">
+    Salas privadas • Premios reales • Comunidad activa
+  </div>
+
+  <div class="counter">
+    Personas inscribiendose ahora: <span id="count">128</span>
+  </div>
+
+  <a href="https://chat.whatsapp.com/LUVrL0Y3zHlJkLM33kwlOu"
+     class="btn btn-green" target="_blank">
+     UNETE A TORNEOS DE FREE FIRE
+  </a>
+
+  <a href="https://freefiretorneos.online/"
+     class="btn btn-blue" target="_blank">
+     PAGINA EN TIEMPO REAL
+  </a>
+
+  <div class="footer">
+    BLACK OFFICIAL LEAGUE • PAGINA OFICIAL
+  </div>
+
+</div>
+
+<script>
+let count = 128;
+setInterval(()=>{
+  count += Math.floor(Math.random()*3);
+  document.getElementById("count").textContent = count;
+},3000);
+</script>
+
+</body>
+</html>
